@@ -446,11 +446,6 @@
       border: 1px solid var(--ln);
       color: var(--ink);
     }
-    .meta-pill.est {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: color-mix(in srgb, var(--amber) 30%, transparent);
-    }
 
     .msg-box {
       background: var(--bg);
@@ -622,7 +617,7 @@
     @media (min-width: 1040px) {
       .grid { grid-template-columns: repeat(3, 1fr); }
     }
-  </style>
+</style>
 </head>
 <body>
 
@@ -948,7 +943,7 @@
       const filtered = allLeads.filter(lead => {
         if (activeFilter !== 'All' && lead.status !== activeFilter) return false;
         if (!q) return true;
-        const hay = [lead.name, lead.email, lead.phone, lead.project_type, lead.estimate, lead.message]
+        const hay = [lead.name, lead.email, lead.phone, lead.project_type, lead.message]
           .join(' ')
           .toLowerCase();
         return hay.includes(q);
@@ -990,7 +985,6 @@
 
             <div class="meta-row">
               ${lead.project_type ? `<span class="meta-pill">${escapeHtml(lead.project_type)}</span>` : ''}
-              ${lead.estimate ? `<span class="meta-pill est">${escapeHtml(lead.estimate)}</span>` : ''}
             </div>
 
             <div class="msg-box">${escapeHtml(lead.message || 'No message provided.')}</div>
@@ -1057,7 +1051,7 @@
         toast('No leads to export');
         return;
       }
-      const cols = ['id', 'created_at', 'name', 'email', 'phone', 'project_type', 'estimate', 'status', 'message'];
+      const cols = ['id', 'created_at', 'name', 'email', 'phone', 'project_type', 'status', 'message'];
       const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
       const lines = [
         cols.join(','),
@@ -1111,6 +1105,6 @@
         confirmBtn.textContent = 'Delete';
       }
     });
-  </script>
+</script>
 </body>
 </html>
