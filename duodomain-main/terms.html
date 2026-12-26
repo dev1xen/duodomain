@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Terms of Service — DuoDomain</title>
+<meta name="description" content="The terms for working with DuoDomain: quotes and payment, timelines, revisions, ownership of your code, support and refunds.">
+<meta name="theme-color" content="#0C0C0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0E'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%2360A5FA'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F7F5F0;--card:#FFFFFF;--surface:rgba(20,20,19,.035);--ink:#141413;--mut:#65645F;--ln:rgba(20,20,19,.12);
+  --accent-1:#2563EB;--accent-2:#C2820A;--accent-1-soft:rgba(37,99,235,.10);--ok:#15803D;
+  --d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Instrument Sans',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0C0C0E;--card:#141417;--surface:rgba(245,245,247,.045);--ink:#F5F5F7;--mut:#9A9893;--ln:rgba(245,245,247,.12);
+  --accent-1:#60A5FA;--accent-2:#F59E0B;--accent-1-soft:rgba(96,165,250,.14);--ok:#4ADE80;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .25s,color .25s}
+a{color:var(--accent-1)}
+:focus-visible{outline:2px solid var(--accent-1);outline-offset:3px}
+.w{width:min(1080px,100% - 32px);margin-inline:auto}
+
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font:800 1.32rem var(--d);letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--accent-1)}
+.hr{display:flex;align-items:center;gap:14px}
+.back{font-size:.92rem;color:var(--mut);text-decoration:none}
+.back:hover{color:var(--ink)}
+.ic{width:40px;height:40px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ic:hover{border-color:var(--accent-1)}
+
+.hero{padding:52px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .76rem/1 var(--b);letter-spacing:.11em;text-transform:uppercase;color:var(--accent-1);margin-bottom:12px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-2)}
+h1{font:800 clamp(2.1rem,6vw,3.4rem)/1.05 var(--d);letter-spacing:-.04em;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:.88rem;margin:0 0 18px}
+.meta button{all:unset;cursor:pointer;color:var(--accent-1);font-weight:600}
+.meta button:hover{text-decoration:underline}
+.intro{color:var(--mut);max-width:64ch;margin:0}
+
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 8px}
+.gl{border:1px solid var(--ln);border-radius:14px;background:var(--card);padding:16px 16px 14px}
+.gl b{display:block;font:700 .98rem/1.3 var(--d);margin-bottom:4px}
+.gl span{color:var(--mut);font-size:.86rem;line-height:1.5;display:block}
+.gl i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-1-soft);color:var(--accent-1);font-size:.78rem;margin-bottom:10px}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start;padding:28px 0 80px}
+.toc{position:sticky;top:90px;font-size:.9rem}
+.toc h2{font:700 .72rem var(--b);letter-spacing:.11em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--ln)}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--mut);text-decoration:none;line-height:1.4}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--accent-2);font-weight:600}
+.toc-m{display:none;border:1px solid var(--ln);border-radius:14px;background:var(--card);margin:18px 0 0;padding:0 16px}
+.toc-m summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:.94rem}
+.toc-m ol{margin:0;padding:0 0 12px;list-style:none}
+.toc-m a{display:block;padding:7px 0;color:var(--mut);text-decoration:none;font-size:.92rem}
+
+article section{padding-top:6px;margin-bottom:40px}
+article h2{font:700 1.45rem/1.2 var(--d);letter-spacing:-.025em;margin:0 0 10px;display:flex;gap:12px;align-items:baseline}
+article h2 .n{font:800 .9rem var(--d);color:var(--accent-2);letter-spacing:0}
+article h2 a.h{color:inherit;text-decoration:none}
+article h2 a.h:hover::after{content:" #";color:var(--mut)}
+p,li{color:var(--mut)}
+p{margin:0 0 12px}
+ul{padding-left:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+strong{color:var(--ink);font-weight:600}
+
+.tw{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);margin:12px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font:700 .72rem var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);padding:11px 14px;background:var(--surface);border-bottom:1px solid var(--ln)}
+td{padding:12px 14px;border-bottom:1px solid var(--ln);vertical-align:top;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+code{font:500 .84em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--ln);border-radius:6px;padding:1px 6px;color:var(--ink)}
+
+.note{border:1px solid var(--ln);border-left:3px solid var(--accent-2);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0 14px}
+.note p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .9rem var(--b);padding:11px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.g{background:transparent;color:var(--ink)}
+.btn.g:hover{background:var(--ink);color:var(--bg)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:12px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font:700 .8rem var(--d);color:var(--ink)}
+.log{border-left:1px solid var(--ln);margin:8px 0 0 6px;padding-left:18px}
+.log div{margin-bottom:10px;position:relative}
+.log div::before{content:"";position:absolute;left:-23px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent-2)}
+.log b{color:var(--ink)}
+
+footer{border-top:1px solid var(--ln);padding:24px 0;color:var(--mut);font-size:.88rem}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media(max-width:960px){
+  .glance{grid-template-columns:repeat(2,1fr)}
+  .layout{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .toc-m{display:block}
+}
+@media(max-width:640px){
+  .glance{grid-template-columns:1fr}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{padding:12px 14px;border-bottom:1px solid var(--ln)}
+  tr:last-child{border-bottom:0}
+  td{padding:3px 0;border:0}
+  td::before{content:attr(data-label);display:block;font:700 .68rem var(--b);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);opacity:.8;margin-top:6px}
+  td:first-child::before{display:none}
+  td:first-child{font-size:.98rem}
+  .btn{width:100%;justify-content:center}
+}
+@media print{
+  header,.toc,.toc-m,.btns,.meta button,.ic{display:none!important}
+  body{background:#fff;color:#000}
+  p,li,td,th,.intro,.gl span{color:#222!important}
+  .tw,.gl,.note{border-color:#bbb;background:#fff}
+  .layout{display:block;padding:0}
+  a{color:#000}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w nav">
+    <a class="logo" href="index.html">Duo<b>Domain</b></a>
+    <span class="hr">
+      <a class="back" href="index.html">← Back to site</a>
+      <button class="ic" id="th" type="button" aria-label="Switch light or dark mode">
+        <svg id="thi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      </button>
+    </span>
+  </div>
+</header>
+
+<div class="w hero">
+  <div class="eyebrow">Legal</div>
+  <h1>Terms of Service</h1>
+  <p class="meta">
+    <span>Version 1.1</span>
+    <span>Last updated: 26 December 2026</span>
+    <button type="button" id="printBtn">Print / save as PDF</button>
+  </p>
+  <p class="intro">These terms explain how a project with DuoDomain works: what you pay, when, what you get, and what happens if plans change. They apply to using this website and to any project we agree on after a quote.</p>
+
+  <div class="glance" aria-label="Summary">
+    <div class="gl"><i aria-hidden="true">1</i><b>50% / 50% payment</b><span>Half to start, half after you approve the site and before it goes live.</span></div>
+    <div class="gl"><i aria-hidden="true">2</i><b>7–10 day launch</b><span>Typical timeline, once we have your content and feedback on time.</span></div>
+    <div class="gl"><i aria-hidden="true">3</i><b>You own the code</b><span>Full source code handed over after final payment. No lock-in.</span></div>
+    <div class="gl"><i aria-hidden="true">4</i><b>30 days support</b><span>Free text, image updates and bug fixes after every launch.</span></div>
+  </div>
+
+  <details class="toc-m">
+    <summary>On this page</summary>
+    <ol id="tocM"></ol>
+  </details>
+</div>
+
+<div class="w layout">
+  <nav class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol id="toc"></ol>
+  </nav>
+
+  <article id="doc">
+    <!-- Defaults to confirm before relying on this page: revision rounds (2), refund wording, taxes/GST line, portfolio credit, liability cap, governing law (Mumbai). -->
+    <section id="about">
+      <h2><span class="n">01</span>About these terms</h2>
+      <p>DuoDomain is a two-founder web engineering and design studio based in Mumbai, India ("we", "us"). "You" means the person or business that uses this website or asks us to build something.</p>
+      <p>A project starts when you accept our written quote (WhatsApp or email is fine) and pay the advance. If anything in a quote differs from these terms, the quote wins for that project.</p>
+    </section>
+
+    <section id="quotes">
+      <h2><span class="n">02</span>Quotes</h2>
+      <p>The final price is confirmed after a free call and depends on pages, features and integrations.</p>
+      <p>A quote stays valid for 15 days unless it says otherwise. Work outside the agreed scope is quoted separately before we start it. Prices are in Indian rupees and exclude any taxes that apply, unless the quote says otherwise.</p>
+    </section>
+
+    <section id="payment">
+      <h2><span class="n">03</span>Payment</h2>
+      <ol class="steps">
+        <li><strong>50% advance</strong> to book your slot and start work.</li>
+        <li><strong>50% balance</strong> after you approve the finished site and before it goes live.</li>
+      </ol>
+      <p>We accept UPI, bank transfer and Razorpay links. The site is not launched, and files are not handed over, until the balance is paid. If a payment is more than 7 days late, we may pause work until it is cleared.</p>
+    </section>
+
+    <section id="timeline">
+      <h2><span class="n">04</span>Timelines</h2>
+      <p>Our launch window of 7–10 days is counted from when we have the advance, your content (text, logo, images) and your answers to our questions. Delays in sending content or feedback move the timeline by the same number of days. If we cause a delay, we will tell you early and agree a new date.</p>
+    </section>
+
+    <section id="your-part">
+      <h2><span class="n">05</span>What we need from you</h2>
+      <ul>
+        <li>Content, logos and images, or a clear brief so we can write or source them with you</li>
+        <li>Confirmation that you have the right to use everything you give us</li>
+        <li>Timely feedback, and one point of contact who can approve work</li>
+        <li>Your own accounts where needed (domain, payment gateway, WhatsApp Business)</li>
+      </ul>
+    </section>
+
+    <section id="revisions">
+      <h2><span class="n">06</span>Revisions</h2>
+      <p>Each project includes <strong>two rounds</strong> of revisions on the agreed design and content. A round is one consolidated list of changes, not a stream of single edits. Changes that alter the agreed scope, such as new pages, new features or a different design direction, are quoted separately.</p>
+    </section>
+
+    <section id="ownership">
+      <h2><span class="n">07</span>Ownership and source code</h2>
+      <p>Once the final payment is received, you get <strong>100% ownership</strong> of the website we built for you, and we hand over the complete source code repository. There is no lock-in.</p>
+      <p>Until full payment, the work remains ours. Third-party tools, fonts and libraries keep their own licences. We keep ownership of our general know-how and reusable code that is not specific to your business.</p>
+    </section>
+
+    <section id="services">
+      <h2><span class="n">08</span>Domain, hosting and third-party services</h2>
+      <p>You can bring your own domain, or we can set up domain, SSL and hosting for you. Domain, hosting and payment-gateway fees are paid to those providers and belong to your account. Setup is currently free for early clients; we may change this offer for new projects.</p>
+      <p>Services such as Razorpay, WhatsApp, Supabase or Vercel work under their own terms and can change or go down outside our control. We are not responsible for their outages, fees or policy changes.</p>
+    </section>
+
+    <section id="support">
+      <h2><span class="n">09</span>Support after launch</h2>
+      <p>Every launch includes <strong>30 days of free support</strong>: text and image updates and bug fixes in what we built. It does not cover new features, redesigns or problems caused by edits made by others. After 30 days, we offer on-demand help or monthly care plans, quoted before we begin.</p>
+    </section>
+
+    <section id="cancel">
+      <h2><span class="n">10</span>Cancellation and refunds</h2>
+      <ul>
+        <li>If you cancel before work starts, the advance is refunded in full.</li>
+        <li>Once work has started, the advance is not refundable, because it covers time already spent.</li>
+        <li>If you cancel midway, you pay for the work done up to that point, and we hand over what has been completed after that payment.</li>
+        <li>If we cannot deliver what we agreed, we will refund the part of the payment for work you did not receive.</li>
+      </ul>
+    </section>
+
+    <section id="portfolio">
+      <h2><span class="n">11</span>Portfolio use</h2>
+      <p>We may show your finished website in our portfolio. We will not publish private business details, and we will not name you as a client without asking. Tell us if you would rather we did not show it.</p>
+    </section>
+
+    <section id="liability">
+      <h2><span class="n">12</span>Warranties and liability</h2>
+      <p>We build carefully and test on real devices, but we cannot promise specific results such as rankings, traffic or sales. To the extent the law allows, our total liability for any claim about a project is limited to the amount you paid us for that project, and we are not liable for indirect losses such as lost profit.</p>
+    </section>
+
+    <section id="site-use">
+      <h2><span class="n">13</span>Using this website</h2>
+      <p>Please do not misuse the website, try to break it, or send spam through the form. The chatbot gives general information based on pre-written answers; it is not a quote or a contract. How we handle your details is explained in the <a href="privacy.html">Privacy Policy</a>.</p>
+    </section>
+
+    <section id="law">
+      <h2><span class="n">14</span>Governing law</h2>
+      <p>These terms are governed by the laws of India. Courts in Mumbai, Maharashtra have jurisdiction. We would rather settle things by talking first, so please write to us before taking any formal step.</p>
+    </section>
+
+    <section id="changes">
+      <h2><span class="n">15</span>Changes to these terms</h2>
+      <p>If we change these terms, we will update this page and its date. A project already agreed continues under the terms in force when you accepted the quote.</p>
+      <div class="log">
+        <div><b>v1.1 · 26 December 2026</b><br>Removed the website estimator and published starting prices.</div>
+        <div><b>v1.0 · 10 December 2026</b><br>First version.</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2><span class="n">16</span>Contact</h2>
+      <div class="note"><p>Questions about these terms? Email <a href="mailto:duodomainweb@gmail.com">duodomainweb@gmail.com</a> or message us on WhatsApp at +91 83693 95590.</p></div>
+      <div class="btns">
+        <a class="btn" href="mailto:duodomainweb@gmail.com?subject=Question%20about%20Terms">Email us</a>
+        <a class="btn g" href="privacy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+  </article>
+</div>
+
+<footer>
+  <div class="w">
+    <span>© <span id="yr"></span> DuoDomain</span>
+    <span><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Back to site</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // theme
+  var t='dark';
+  try{var s=localStorage.getItem('duodomain_theme');if(s==='light'||s==='dark')t=s;}catch(_){}
+  var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  var moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  function apply(save){
+    document.documentElement.dataset.theme=t;
+    document.getElementById('thi').innerHTML=t==='dark'?sun:moon;
+    if(save){try{localStorage.setItem('duodomain_theme',t);}catch(_){}}
+  }
+  document.getElementById('th').addEventListener('click',function(){t=t==='dark'?'light':'dark';apply(true);});
+  apply(false);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+
+  // table of contents (built from the sections) + scroll spy
+  var secs=[].slice.call(document.querySelectorAll('#doc section'));
+  var toc=document.getElementById('toc'),tocM=document.getElementById('tocM');
+  secs.forEach(function(sec){
+    var h=sec.querySelector('h2');
+    var label=h.textContent.replace(/^\d+/,'').trim();
+    var num=h.querySelector('.n').textContent;
+    var li='<li><a href="#'+sec.id+'" data-id="'+sec.id+'">'+num+' · '+label+'</a></li>';
+    toc.insertAdjacentHTML('beforeend',li);
+    tocM.insertAdjacentHTML('beforeend',li.replace(' data-id="'+sec.id+'"',''));
+  });
+  tocM.addEventListener('click',function(e){if(e.target.tagName==='A')document.querySelector('.toc-m').open=false;});
+  if('IntersectionObserver' in window){
+    var links={};[].slice.call(toc.querySelectorAll('a')).forEach(function(a){links[a.dataset.id]=a;});
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){
+        if(x.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===x.target.id);});
+        }
+      });
+    },{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>

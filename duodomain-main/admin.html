@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DuoDomain Admin">
+  <title>DuoDomain · Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <!-- Official Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    /* ---------- DESIGN TOKENS ---------- */
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f5;
+      --ink: #111216;
+      --mut: #646873;
+      --ln: rgba(17, 18, 22, 0.11);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.11);
+      --shadow: 0 12px 32px rgba(17, 18, 22, 0.08);
+      --radius: 16px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0c;
+      --surface: #121216;
+      --surface-2: #191920;
+      --ink: #f4f4f6;
+      --mut: #9496a1;
+      --ln: rgba(255, 255, 255, 0.09);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+
+    /* ---------- RESET & BASE ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.5 var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      min-height: 100dvh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .hidden { display: none !important; }
+
+    /* ---------- LOGIN VIEW ---------- */
+    .auth-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.03em;
+    }
+    .brand b { color: var(--blue); }
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+    }
+    .auth-title {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .auth-sub {
+      margin: 0 0 22px;
+      font-size: 0.88rem;
+      color: var(--mut);
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--mut);
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.18s;
+    }
+    .input:focus { border-color: var(--blue); outline: none; }
+    .input.has-eye { padding-right: 46px; }
+    .eye-btn {
+      position: absolute;
+      right: 4px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+    }
+    .eye-btn:hover { color: var(--ink); }
+    .auth-err {
+      margin: 4px 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: none;
+    }
+    .auth-err.show { display: block; }
+    .btn-primary {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.18s, transform 0.12s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ---------- SPINNER ---------- */
+    .spin {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: rot 0.7s linear infinite;
+    }
+    @keyframes rot { to { transform: rotate(360deg); } }
+
+    /* ---------- DASHBOARD LAYOUT ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ln);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-in {
+      width: min(1240px, 100% - 28px);
+      margin-inline: auto;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--ln);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .icon-btn:hover { border-color: var(--blue); }
+    .icon-btn.danger:hover { border-color: var(--red); color: var(--red); }
+    .icon-btn .lbl { display: none; }
+    .icon-btn.spinning svg { animation: rot 0.7s linear infinite; }
+
+    .container {
+      width: min(1240px, 100% - 28px);
+      margin: 18px auto 96px;
+    }
+
+    /* ---------- STATS BAR ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-card small {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--mut);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-card strong {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .stat-card.s-new strong { color: var(--blue); }
+    .stat-card.s-contacted strong { color: var(--amber); }
+    .stat-card.s-closed strong { color: var(--green); }
+
+    /* ---------- SEARCH & FILTER BAR ---------- */
+    .controls {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      color: var(--mut);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px 10px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--ln);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .search-box input:focus { border-color: var(--blue); outline: none; }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ln);
+      background: var(--surface);
+      color: var(--mut);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+    .pill-btn span.cnt {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .pill-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .pill-btn.active span.cnt {
+      background: color-mix(in srgb, var(--bg) 22%, transparent);
+      color: var(--bg);
+    }
+
+    /* ---------- INQUIRY CARDS GRID ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--blue) 45%, var(--ln)); }
+
+    .card-hd {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .client-name {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+    }
+    .client-time {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+
+    .status-select {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .status-select.st-New {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: color-mix(in srgb, var(--blue) 35%, transparent);
+    }
+    .status-select.st-Contacted {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+    }
+    .status-select.st-Closed {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: color-mix(in srgb, var(--green) 35%, transparent);
+    }
+    .status-select option {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--ln);
+      color: var(--ink);
+    }
+
+    .msg-box {
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 4px;
+      font-size: 0.84rem;
+      color: var(--mut);
+      word-break: break-all;
+    }
+    .contact-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--ln);
+    }
+    .act-btn {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--ln);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s, opacity 0.16s, border-color 0.16s;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.wa {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: color-mix(in srgb, var(--green) 32%, transparent);
+    }
+    .act-btn.del {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: color-mix(in srgb, var(--red) 32%, transparent);
+    }
+    .act-btn[aria-disabled="true"] {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    /* ---------- EMPTY & LOADING STATES ---------- */
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--ln);
+      border-radius: var(--radius);
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--mut);
+    }
+    .empty h3 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    /* ---------- CUSTOM DELETE MODAL ---------- */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .modal p {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: var(--mut);
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-ghost {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--ln);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---------- TOAST ---------- */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 24px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- RESPONSIVE BREAKPOINTS ---------- */
+    @media (min-width: 680px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      .controls {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .icon-btn .lbl { display: inline; }
+    }
+    @media (min-width: 1040px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+</style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- LOGIN VIEW -->
+  <main id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand">Duo<b>Domain</b> <span class="brand-badge">Admin</span></div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme" style="min-width:40px;height:40px;padding:0">
+          <svg class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        </button>
+      </div>
+      <h1 class="auth-title">Sign in to Leads</h1>
+      <p class="auth-sub">Restricted to DuoDomain founders.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" class="input" type="email" autocomplete="username" placeholder="duodomainweb@gmail.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <div class="input-wrap">
+            <input id="loginPass" class="input has-eye" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button id="toggleEye" class="eye-btn" type="button" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="authErr" class="auth-err" role="alert"></div>
+        <button id="loginBtn" class="btn-primary" type="submit">
+          <span>Sign In</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">Duo<b>Domain</b> <span class="brand-badge">Admin</span></div>
+        <div class="top-actions">
+          <button id="refreshBtn" class="icon-btn" type="button" aria-label="Refresh leads">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span class="lbl">Refresh</span>
+          </button>
+          <button id="exportBtn" class="icon-btn" type="button" aria-label="Export CSV">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="lbl">CSV</span>
+          </button>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            <svg class="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+          </button>
+          <button id="logoutBtn" class="icon-btn danger" type="button" aria-label="Sign out">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span class="lbl">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Stats Summary -->
+      <section class="stats" aria-label="Lead statistics">
+        <div class="stat-card"><small>Total</small><strong id="stTotal">0</strong></div>
+        <div class="stat-card s-new"><small>New</small><strong id="stNew">0</strong></div>
+        <div class="stat-card s-contacted"><small>Contacted</small><strong id="stContacted">0</strong></div>
+        <div class="stat-card s-closed"><small>Closed</small><strong id="stClosed">0</strong></div>
+      </section>
+
+      <!-- Search & Filter -->
+      <section class="controls" aria-label="Search and filter leads">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search name, email, phone, project, message..." autocomplete="off">
+        </div>
+        <div id="filterPills" class="pills" role="tablist" aria-label="Filter by status"></div>
+      </section>
+
+      <!-- Leads Grid -->
+      <section id="leadsGrid" class="grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="delModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+    <div class="modal">
+      <h3 id="delTitle">Delete inquiry?</h3>
+      <p id="delDesc">This will permanently remove this lead from Supabase.</p>
+      <div class="modal-actions">
+        <button id="delCancel" class="btn-ghost" type="button">Cancel</button>
+        <button id="delConfirm" class="btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- SUPABASE CONFIGURATION ----------
+    const SUPABASE_URL = 'https://byehaqrqpvohemtmytff.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_sRNz8diA13dMn3poJwyyOQ_N-y5F5JG';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ---------- STATE ----------
+    let allLeads = [];
+    let activeFilter = 'All';
+    let searchQuery = '';
+    let pendingDeleteId = null;
+
+    // ---------- DOM HELPERS ----------
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    const escapeHtml = str => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const toast = msg => {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    };
+
+    const formatIST = iso => {
+      if (!iso) return '—';
+      try {
+        return new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: 'numeric',
+          month: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date(iso));
+      } catch (_) {
+        return iso;
+      }
+    };
+
+    const cleanPhoneForWa = phone => {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.length === 10) return '91' + digits;
+      return digits;
+    };
+
+    // ---------- THEME TOGGLE ----------
+    const SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    const MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+
+    let theme = 'dark';
+    try {
+      const saved = localStorage.getItem('duodomain_admin_theme');
+      if (saved === 'light' || saved === 'dark') theme = saved;
+    } catch (_) {}
+
+    function applyTheme(save = true) {
+      document.documentElement.dataset.theme = theme;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0a0a0c' : '#f6f7f9');
+      $$('.theme-icon').forEach(svg => { svg.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG; });
+      if (save) { try { localStorage.setItem('duodomain_admin_theme', theme); } catch (_) {} }
+    }
+
+    $$('[data-theme-toggle]').forEach(btn => btn.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      applyTheme(true);
+    }));
+    applyTheme(false);
+
+    // ---------- PASSWORD EYE TOGGLE ----------
+    $('#toggleEye').addEventListener('click', () => {
+      const inp = $('#loginPass');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      $('#toggleEye').setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+    });
+
+    // ---------- AUTH FLOW ----------
+    function showView(isLoggedIn) {
+      $('#authView').classList.toggle('hidden', isLoggedIn);
+      $('#dashView').classList.toggle('hidden', !isLoggedIn);
+    }
+
+    $('#loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = $('#loginEmail').value.trim();
+      const password = $('#loginPass').value;
+      const errBox = $('#authErr');
+      const btn = $('#loginBtn');
+
+      errBox.classList.remove('show');
+      if (!email || !password) {
+        errBox.textContent = 'Please enter both email and password.';
+        errBox.classList.add('show');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span><span>Signing in...</span>';
+
+      try {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        $('#loginPass').value = '';
+      } catch (err) {
+        errBox.textContent = err.message || 'Invalid credentials.';
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Sign In</span>';
+      }
+    });
+
+    $('#logoutBtn').addEventListener('click', async () => {
+      await sb.auth.signOut();
+      allLeads = [];
+      toast('Signed out');
+    });
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        showView(true);
+        fetchLeads(false);
+      } else {
+        showView(false);
+      }
+    });
+
+    (async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        showView(true);
+        fetchLeads(false);
+      } else {
+        showView(false);
+      }
+    })();
+
+    // ---------- FETCH & RENDER LEADS ----------
+    async function fetchLeads(showFeedback = false) {
+      const refBtn = $('#refreshBtn');
+      refBtn.classList.add('spinning');
+
+      try {
+        const { data, error } = await sb
+          .from('inquiries')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        allLeads = (data || []).map(row => ({
+          ...row,
+          status: ['New', 'Contacted', 'Closed'].includes(row.status) ? row.status : 'New'
+        }));
+
+        renderStatsAndFilters();
+        renderLeads();
+        if (showFeedback) toast('Leads refreshed');
+      } catch (err) {
+        toast('Error loading leads: ' + (err.message || 'Unknown error'));
+      } finally {
+        refBtn.classList.remove('spinning');
+      }
+    }
+
+    function renderStatsAndFilters() {
+      const counts = {
+        All: allLeads.length,
+        New: allLeads.filter(l => l.status === 'New').length,
+        Contacted: allLeads.filter(l => l.status === 'Contacted').length,
+        Closed: allLeads.filter(l => l.status === 'Closed').length
+      };
+
+      $('#stTotal').textContent = counts.All;
+      $('#stNew').textContent = counts.New;
+      $('#stContacted').textContent = counts.Contacted;
+      $('#stClosed').textContent = counts.Closed;
+
+      const tabs = ['All', 'New', 'Contacted', 'Closed'];
+      $('#filterPills').innerHTML = tabs.map(tab => `
+        <button type="button" class="pill-btn${activeFilter === tab ? ' active' : ''}" data-filter="${tab}" role="tab" aria-selected="${activeFilter === tab}">
+          <span>${tab}</span>
+          <span class="cnt">${counts[tab]}</span>
+        </button>
+      `).join('');
+
+      $$('#filterPills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderStatsAndFilters();
+          renderLeads();
+        });
+      });
+    }
+
+    function renderLeads() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = allLeads.filter(lead => {
+        if (activeFilter !== 'All' && lead.status !== activeFilter) return false;
+        if (!q) return true;
+        const hay = [lead.name, lead.email, lead.phone, lead.project_type, lead.message]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      const grid = $('#leadsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty" style="grid-column:1/-1">
+            <h3>${allLeads.length ? 'No matching inquiries' : 'No inquiries yet'}</h3>
+            <p>${allLeads.length ? 'Try clearing your search or switching the status filter.' : 'New leads submitted on DuoDomain will appear here.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(lead => {
+        const waDigits = cleanPhoneForWa(lead.phone);
+        const waText = encodeURIComponent(`Hi ${lead.name || 'there'}, thanks for reaching out to DuoDomain regarding ${lead.project_type || 'your project'}! Let's connect.`);
+        const waHref = waDigits ? `https://wa.me/${waDigits}?text=${waText}` : '#';
+        const telHref = lead.phone ? `tel:${encodeURIComponent(lead.phone)}` : '#';
+        const mailHref = lead.email
+          ? `mailto:${encodeURIComponent(lead.email)}?subject=${encodeURIComponent('Re: Your DuoDomain Inquiry')}`
+          : '#';
+
+        return `
+          <article class="card" data-id="${escapeHtml(lead.id)}">
+            <div class="card-hd">
+              <div>
+                <h2 class="client-name">${escapeHtml(lead.name || 'Unnamed Lead')}</h2>
+                <span class="client-time">${escapeHtml(formatIST(lead.created_at))}</span>
+              </div>
+              <select class="status-select st-${escapeHtml(lead.status)}" data-status-id="${escapeHtml(lead.id)}" aria-label="Lead status">
+                <option value="New"${lead.status === 'New' ? ' selected' : ''}>New</option>
+                <option value="Contacted"${lead.status === 'Contacted' ? ' selected' : ''}>Contacted</option>
+                <option value="Closed"${lead.status === 'Closed' ? ' selected' : ''}>Closed</option>
+              </select>
+            </div>
+
+            <div class="meta-row">
+              ${lead.project_type ? `<span class="meta-pill">${escapeHtml(lead.project_type)}</span>` : ''}
+            </div>
+
+            <div class="msg-box">${escapeHtml(lead.message || 'No message provided.')}</div>
+
+            <div class="contact-info">
+              <span><strong>Email:</strong> ${escapeHtml(lead.email || '—')}</span>
+              <span><strong>Phone:</strong> ${escapeHtml(lead.phone || 'Not provided')}</span>
+            </div>
+
+            <div class="actions">
+              <a class="act-btn wa" href="${waHref}" ${waDigits ? 'target="_blank" rel="noopener"' : 'aria-disabled="true" tabindex="-1"'}>WhatsApp</a>
+              <a class="act-btn" href="${telHref}" ${lead.phone ? '' : 'aria-disabled="true" tabindex="-1"'}>Call</a>
+              <a class="act-btn" href="${mailHref}" ${lead.email ? '' : 'aria-disabled="true" tabindex="-1"'}>Email</a>
+              <button class="act-btn del" type="button" data-del-id="${escapeHtml(lead.id)}" data-del-name="${escapeHtml(lead.name || 'this lead')}">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Bind Status Dropdowns
+      $$('[data-status-id]').forEach(sel => {
+        sel.addEventListener('change', async () => {
+          const id = sel.dataset.statusId;
+          const newStatus = sel.value;
+          const lead = allLeads.find(l => String(l.id) === String(id));
+          const oldStatus = lead ? lead.status : 'New';
+
+          sel.className = `status-select st-${newStatus}`;
+          try {
+            const { error } = await sb.from('inquiries').update({ status: newStatus }).eq('id', id);
+            if (error) throw error;
+            if (lead) lead.status = newStatus;
+            renderStatsAndFilters();
+            if (activeFilter !== 'All' && activeFilter !== newStatus) renderLeads();
+            toast(`Status updated to ${newStatus}`);
+          } catch (err) {
+            sel.value = oldStatus;
+            sel.className = `status-select st-${oldStatus}`;
+            toast('Update failed: ' + (err.message || 'Try again'));
+          }
+        });
+      });
+
+      // Bind Delete Buttons
+      $$('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingDeleteId = btn.dataset.delId;
+          $('#delDesc').textContent = `Permanently delete the inquiry from "${btn.dataset.delName}"? This cannot be undone.`;
+          $('#delModal').classList.remove('hidden');
+        });
+      });
+    }
+
+    // ---------- SEARCH, REFRESH & CSV EXPORT ----------
+    $('#searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderLeads();
+    });
+
+    $('#refreshBtn').addEventListener('click', () => fetchLeads(true));
+
+    $('#exportBtn').addEventListener('click', () => {
+      if (!allLeads.length) {
+        toast('No leads to export');
+        return;
+      }
+      const cols = ['id', 'created_at', 'name', 'email', 'phone', 'project_type', 'status', 'message'];
+      const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        cols.join(','),
+        ...allLeads.map(row => cols.map(c => escCsv(row[c])).join(','))
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `duodomain-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('CSV exported');
+    });
+
+    // ---------- DELETE MODAL LOGIC ----------
+    const closeDelModal = () => {
+      pendingDeleteId = null;
+      $('#delModal').classList.add('hidden');
+    };
+
+    $('#delCancel').addEventListener('click', closeDelModal);
+    $('#delModal').addEventListener('click', e => {
+      if (e.target.id === 'delModal') closeDelModal();
+    });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !$('#delModal').classList.contains('hidden')) closeDelModal();
+    });
+
+    $('#delConfirm').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const id = pendingDeleteId;
+      const confirmBtn = $('#delConfirm');
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Deleting...';
+
+      try {
+        const { error } = await sb.from('inquiries').delete().eq('id', id);
+        if (error) throw error;
+        allLeads = allLeads.filter(l => String(l.id) !== String(id));
+        closeDelModal();
+        renderStatsAndFilters();
+        renderLeads();
+        toast('Inquiry deleted');
+      } catch (err) {
+        toast('Delete failed: ' + (err.message || 'Try again'));
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Delete';
+      }
+    });
+</script>
+</body>
+</html>
