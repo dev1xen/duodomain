@@ -35,7 +35,7 @@ const BOT_CONFIG = {
     },
     {
       keys: ['price', 'pricing', 'cost', 'rate', 'rates', 'kitna', 'charge', 'budget', 'package', 'plan', 'paisa', 'rupees'],
-      reply: 'Every project is quoted to your requirements. Book a free 15-minute call and the founders will share a quote.',
+      reply: 'Every project is quoted to your requirements. Book a free call and the founders will share a quote.',
       action: { label: 'Book Free Call ↓', href: '#contact' }
     },
     {
@@ -85,7 +85,7 @@ const BOT_CONFIG = {
     },
     {
       keys: ['gym', 'fitness', 'studio', 'restaurant', 'cafe', 'cloud kitchen', 'kitchen', 'clinic', 'doctor', 'salon', 'coaching', 'institute', 'business', 'startup', 'clothing'],
-      reply: 'We build custom mobile-first sites for gyms, studios, shops, clinics, and coaching institutes—with catalogs, booking forms, and WhatsApp leads. Want a free 15-min demo?',
+      reply: 'We build custom mobile-first sites for gyms, studios, shops, clinics, and coaching institutes—with catalogs, booking forms, and WhatsApp leads. Want a free demo?',
       action: { label: 'Book Free Demo ↓', href: '#contact' }
     },
     {
@@ -115,7 +115,7 @@ const BOT_CONFIG = {
     },
     {
       keys: ['book free call', 'call', 'book', 'meeting', 'consult', 'consultation', 'contact', 'number', 'phone', 'email', 'talk', 'baat'],
-      reply: 'Book a free 15-minute consultation or demo directly with us! Fill the form below or ping us straight on WhatsApp.',
+      reply: 'Book a free consultation or demo directly with us! Fill the form below or ping us straight on WhatsApp.',
       action: { label: 'Book Free Call ↓', href: '#contact' }
     },
     {
@@ -492,7 +492,7 @@ $('#qk').innerHTML = `
   <div class="row"><span>WhatsApp · +91 83693 95590</span><a class="btn s" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">Chat ↗</a></div>
   <div class="row"><span>Phone · ${CONTACT.wa2}</span><button class="btn g s" type="button" id="cpPh">Copy</button></div>
   <div class="row"><span>Email · ${CONTACT.mail}</span><a class="btn g s" href="mailto:${CONTACT.mail}">Email</a></div>
-  ${CONTACT.cal ? `<div class="row"><span>Book a 15-min slot</span><a class="btn s" href="${CONTACT.cal}" target="_blank" rel="noopener">Pick a time ↗</a></div>` : ''}
+  ${CONTACT.cal ? `<div class="row"><span>Book a slot</span><a class="btn s" href="${CONTACT.cal}" target="_blank" rel="noopener">Pick a time ↗</a></div>` : ''}
 `;
 $('#cpPh').addEventListener('click', () => {
   const ta = document.createElement('textarea');

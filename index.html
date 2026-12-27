@@ -1,261 +1,581 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DuoDomain — Websites that turn visitors into customers</title>
-<meta name="description" content="DuoDomain is a two-founder web engineering, WhatsApp automation, and design studio in Mumbai building fast websites and UPI/Razorpay integrations for Indian businesses.">
-<meta name="theme-color" content="#0C0C0E">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DuoDomain">
-<meta property="og:title" content="DuoDomain — Websites that turn visitors into customers">
-<meta property="og:description" content="Websites, WhatsApp automation and UPI/Razorpay payments for Indian businesses. Live in 7–10 days.">
-<meta name="twitter:card" content="summary_large_image">
-<!-- TODO: once the final domain is live, add: <link rel="canonical" href="https://YOUR-DOMAIN/">, og:url and og:image (1200x630 PNG) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0E'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%2360A5FA'%3ED%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"DuoDomain",
-"description":"Web engineering, WhatsApp automation and design studio for Indian businesses",
-"areaServed":"IN","address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},
-"email":"duodomainweb@gmail.com","telephone":"+918369395590"}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div id="cur" aria-hidden="true"></div>
-<div id="toast" role="status"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>DuoDomain — Websites that turn visitors into customers</title>
+    <meta
+      name="description"
+      content="DuoDomain is a two-founder web engineering, WhatsApp automation, and design studio in Mumbai building fast websites and UPI/Razorpay integrations for Indian businesses."
+    />
+    <meta name="theme-color" content="#0C0C0E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DuoDomain" />
+    <meta
+      property="og:title"
+      content="DuoDomain — Websites that turn visitors into customers"
+    />
+    <meta
+      property="og:description"
+      content="Websites, WhatsApp automation and UPI/Razorpay payments for Indian businesses. Live in 7–10 days."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- TODO: once the final domain is live, add: <link rel="canonical" href="https://YOUR-DOMAIN/">, og:url and og:image (1200x630 PNG) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0E'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%2360A5FA'%3ED%3C/text%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "DuoDomain",
+        "description": "Web engineering, WhatsApp automation and design studio for Indian businesses",
+        "areaServed": "IN",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressCountry": "IN"
+        },
+        "email": "duodomainweb@gmail.com",
+        "telephone": "+918369395590"
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="cur" aria-hidden="true"></div>
+    <div id="toast" role="status"></div>
 
-<!-- Header -->
-<header>
-  <div class="w nav">
-    <a class="logo" href="#top">Duo<b>Domain</b></a>
-    <nav id="nav" aria-label="Main">
-      <a href="#work" data-scramble>Work</a>
-      <a href="#services" data-scramble>Services</a>
-      <a href="#founders" id="navFounders" data-scramble hidden>Founders</a>
-      <a href="#process" data-scramble>Process</a>
-      <a href="#faq" data-scramble>FAQ</a>
-      <a href="#contact" data-scramble>Contact</a>
-    </nav>
-    <a class="btn s mag" href="#contact">Book free consultation</a>
+    <!-- Header -->
+    <header>
+      <div class="w nav">
+        <a class="logo" href="#top">Duo<b>Domain</b></a>
+        <nav id="nav" aria-label="Main">
+          <a href="#work" data-scramble>Work</a>
+          <a href="#services" data-scramble>Services</a>
+          <a href="#founders" id="navFounders" data-scramble hidden>Founders</a>
+          <a href="#process" data-scramble>Process</a>
+          <a href="#faq" data-scramble>FAQ</a>
+          <a href="#contact" data-scramble>Contact</a>
+        </nav>
+        <a class="btn s mag" href="#contact">Book free consultation</a>
 
-    <!-- Single Light/Dark Toggle -->
-    <button class="ic" id="th" type="button" aria-label="Switch light or dark mode">
-      <svg id="thi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
-    </button>
+        <!-- Single Light/Dark Toggle -->
+        <button
+          class="ic"
+          id="th"
+          type="button"
+          aria-label="Switch light or dark mode"
+        >
+          <svg
+            id="thi"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          ></svg>
+        </button>
 
-    <!-- Mobile Menu Button -->
-    <button class="ic" id="bg" type="button" aria-label="Open menu" aria-expanded="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 17h18"/></svg>
-    </button>
-  </div>
-</header>
-
-<main id="top">
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="w">
-      <h1 class="hero-split idle" id="heroSplit" aria-label="Two founders. One stack.">
-        <span class="layer-r">Two founders.<br>One stack.</span>
-        <span class="layer-l" aria-hidden="true">Two founders.<br>One stack.</span>
-        <span class="split-line" aria-hidden="true"></span>
-      </h1>
-      <div class="legend">
-        <em class="l-eng">Engineering</em>
-        <span class="l-sep" aria-hidden="true">·</span>
-        <em class="l-des">Design</em>
+        <!-- Mobile Menu Button -->
+        <button
+          class="ic"
+          id="bg"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 7h18M3 17h18" />
+          </svg>
+        </button>
       </div>
-      <p class="sub">Websites, WhatsApp automation and payments for Indian businesses. Live in <span style="white-space:nowrap">7–10 days</span>.</p>
-      <div class="cta">
-        <a class="btn mag" href="#work">See what we’re building</a>
-        <a class="btn g mag" href="#contact">Book free consultation</a>
-      </div>
-      <div class="trust">
-        <div><b>100% mobile-responsive</b><small>Layouts built for every screen</small></div>
-        <div><b>7–10 day launch</b><small>Without cutting code quality</small></div>
-      </div>
-      <span class="note">Limited offer: free setup for early clients.</span>
-    </div>
-  </section>
+    </header>
 
-  <!-- Work Section -->
-  <section id="work">
-    <div class="w">
-      <div class="eyebrow" data-scramble>Selected Work</div>
-      <h2>What we’re building right now</h2>
-      <p class="lead">Live builds and works in progress. No made-up client logos, no invented numbers.</p>
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="cards" id="cards"></div>
-    </div>
-  </section>
-  <dialog id="dlg"><div id="dc"></div></dialog>
+    <main id="top">
+      <!-- Hero Section -->
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="w">
+          <h1
+            class="hero-split idle"
+            id="heroSplit"
+            aria-label="Two founders. One stack."
+          >
+            <span class="layer-r">Two founders.<br />One stack.</span>
+            <span class="layer-l" aria-hidden="true"
+              >Two founders.<br />One stack.</span
+            >
+            <span class="split-line" aria-hidden="true"></span>
+          </h1>
 
-  <!-- Services Section (Clean Minimal 3-Col Grid) -->
-  <section id="services">
-    <div class="w">
-      <div class="eyebrow" data-scramble>Capabilities</div>
-      <h2>Built for how your customers actually browse</h2>
-      <p class="lead">Most of your visitors are on a phone and most of your leads arrive on WhatsApp. We build around that.</p>
-      <div class="s-grid" id="sg"></div>
-    </div>
-  </section>
-
-  <!-- Founders Section (hidden until FOUNDERS names are filled in the script) -->
-  <section id="founders" hidden>
-    <div class="w">
-      <div class="eyebrow" data-scramble>The Duo</div>
-      <h2>You talk to the people who build it</h2>
-      <p class="lead">No account managers. The engineer and the designer handle your project directly.</p>
-      <div class="fo-grid" id="fg"></div>
-    </div>
-  </section>
-
-  <!-- Process Section -->
-  <section id="process">
-    <div class="w">
-      <div class="eyebrow" data-scramble>How We Ship</div>
-      <h2>Seven to ten days, start to live</h2>
-      <p class="lead">Tap a step to see what you receive at the end of it.</p>
-      <div class="prog" id="prog"><i></i></div>
-      <div class="tl" id="tl"></div>
-      <div class="pd" id="pd" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq">
-    <div class="w">
-      <div class="eyebrow" data-scramble>Quick Answers</div>
-      <h2>Questions we get every week</h2>
-      <div class="faq" id="fq"></div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="w ct">
-      <div>
-        <div class="eyebrow" data-scramble>Start A Build</div>
-        <h2>Book your free <span style="white-space:nowrap">15-minute</span> consultation.</h2>
-        <p class="lead">A free website demo or audit directly with the founding duo in Mumbai.</p>
-        <div class="qk" id="qk"></div>
-      </div>
-      <div>
-        <form id="f" novalidate>
-          <!-- Hidden Honeypot Field (Anti-Spam) -->
-          <input type="text" id="hpWebsite" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
-          <label>Full Name<input id="n" autocomplete="name" maxlength="100" placeholder="e.g. Viraj Mishra" required><span class="er" id="en"></span></label>
-          <label>Email<input id="e" type="email" autocomplete="email" maxlength="150" placeholder="you@company.com" required><span class="er" id="ee"></span></label>
-          <label>Phone / WhatsApp<input id="p" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210"><span class="er" id="ep"></span></label>
-          <label>Project Type
-            <select id="t">
-              <option value="Starter Website">Starter Website</option>
-              <option value="Business Website" selected>Business Website</option>
-              <option value="E-Commerce Store">E-Commerce Store</option>
-              <option value="Redesign & Speed Boost">Redesign &amp; Speed Boost</option>
-              <option value="Custom API / Chatbot">Custom API / Chatbot</option>
-            </select>
-          </label>
-          <label>Project Details<textarea id="m" rows="4" maxlength="2000" placeholder="Tell us about your business, goals, or features you need..." required></textarea><span class="er" id="em"></span></label>
-          <button class="btn mag" id="subBtn" type="submit" style="justify-self:start">Send inquiry</button>
-          <p class="fine" style="margin:0">By sending, you agree that we use these details only to reply to your inquiry. We never sell them. See our <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a> and <a href="terms.html" style="text-decoration:underline">Terms</a>.</p>
-        </form>
-        <div class="ok" id="ok" role="status">
-          <h3 style="font-size:1.45rem;margin-bottom:6px">Inquiry received!</h3>
-          <p style="margin:0;color:var(--mut)">We’ve saved your details to our database and will reply within one working day. Our assistant is opening with your summary.</p>
+          <div class="cta" style="margin-top: 72px">
+            <a class="btn mag" href="#work">See what we’re building</a>
+            <a class="btn g mag" href="#contact">Book free consultation</a>
+          </div>
         </div>
+      </section>
+
+      <!-- Work Section -->
+      <section id="work">
+        <div class="w">
+          <div class="eyebrow" data-scramble>Selected Work</div>
+          <h2>What we’re building right now</h2>
+          <p class="lead">
+            Live builds and works in progress. No made-up client logos, no
+            invented numbers.
+          </p>
+          <div class="tabs" role="tablist" id="tabs"></div>
+          <div class="cards" id="cards"></div>
+        </div>
+      </section>
+      <dialog id="dlg"><div id="dc"></div></dialog>
+
+      <!-- Who we are-->
+      <section
+        id="team"
+        style="padding: 80px 24px; max-width: 1176px; margin: 0 auto"
+      >
+        <p
+          style="
+            color: #60a5fa;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin: 0 0 12px;
+          "
+        >
+          <span style="color: #f59e0b">●</span> THE TEAM
+        </p>
+        <h2 style="margin: 0 0 24px">Who we are</h2>
+        <p style="margin: 0 0 40px; opacity: 0.6; font-size: 18px">
+          Two people, no middlemen. You talk directly to the ones building your
+          site.
+        </p>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+          "
+        >
+          <div
+            style="
+              background: #141416;
+              border: 1px solid #2a2a2e;
+              border-radius: 20px;
+              padding: 32px;
+            "
+          >
+            <h3>Aditya</h3>
+            <p style="color: #60a5fa; margin: 4px 0 12px">Engineering</p>
+            <p>I build your site and connect payments and WhatsApp.</p>
+          </div>
+          <div
+            style="
+              background: #141416;
+              border: 1px solid #2a2a2e;
+              border-radius: 20px;
+              padding: 32px;
+            "
+          >
+            <h3>Viraj</h3>
+            <p style="color: #f59e0b; margin: 4px 0 12px">Design</p>
+            <p>I make it look good and easy to use.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section (Clean Minimal 3-Col Grid) -->
+      <section id="services">
+        <div class="w">
+          <div class="eyebrow" data-scramble>Capabilities</div>
+          <h2>Built for how your customers actually browse</h2>
+          <p class="lead">
+            Most of your visitors are on a phone and most of your leads arrive
+            on WhatsApp. We build around that.
+          </p>
+          <div class="s-grid" id="sg"></div>
+        </div>
+      </section>
+
+      <!-- Founders Section (hidden until FOUNDERS names are filled in the script) -->
+      <section id="founders" hidden>
+        <div class="w">
+          <div class="eyebrow" data-scramble>The Duo</div>
+          <h2>You talk to the people who build it</h2>
+          <p class="lead">
+            No account managers. The engineer and the designer handle your
+            project directly.
+          </p>
+          <div class="fo-grid" id="fg"></div>
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section id="process">
+        <div class="w">
+          <div class="eyebrow" data-scramble>How We Ship</div>
+          <h2>Seven to ten days, start to live</h2>
+          <p class="lead">
+            Tap a step to see what you receive at the end of it.
+          </p>
+          <div class="prog" id="prog"><i></i></div>
+          <div class="tl" id="tl"></div>
+          <div class="pd" id="pd" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq">
+        <div class="w">
+          <div class="eyebrow" data-scramble>Quick Answers</div>
+          <h2>Questions we get every week</h2>
+          <div class="faq" id="fq"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+        <div class="w ct">
+          <div>
+            <div class="eyebrow" data-scramble>Start A Build</div>
+            <h2>
+              Book your free
+              <span style="white-space: nowrap"></span> consultation.
+            </h2>
+            <p class="lead">
+              A free website demo or audit directly with the founding duo in
+              Mumbai.
+            </p>
+            <div class="qk" id="qk"></div>
+          </div>
+          <div>
+            <form id="f" novalidate>
+              <!-- Hidden Honeypot Field (Anti-Spam) -->
+              <input
+                type="text"
+                id="hpWebsite"
+                name="company_website"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                style="
+                  position: absolute;
+                  left: -9999px;
+                  opacity: 0;
+                  pointer-events: none;
+                "
+              />
+              <label
+                >Full Name<input
+                  id="n"
+                  autocomplete="name"
+                  maxlength="100"
+                  placeholder="e.g. John Doe"
+                  required /><span class="er" id="en"></span
+              ></label>
+              <label
+                >Email<input
+                  id="e"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="150"
+                  placeholder="you@company.com"
+                  required /><span class="er" id="ee"></span
+              ></label>
+              <label
+                >Phone / WhatsApp<input
+                  id="p"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="20"
+                  placeholder="+91 98765 43210" /><span
+                  class="er"
+                  id="ep"
+                ></span
+              ></label>
+              <label
+                >Project Type
+                <select id="t">
+                  <option value="Starter Website">Starter Website</option>
+                  <option value="Business Website" selected>
+                    Business Website
+                  </option>
+                  <option value="E-Commerce Store">E-Commerce Store</option>
+                  <option value="Redesign & Speed Boost">
+                    Redesign &amp; Speed Boost
+                  </option>
+                  <option value="Custom API / Chatbot">
+                    Custom API / Chatbot
+                  </option>
+                </select>
+              </label>
+              <label
+                >Project Details<textarea
+                  id="m"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Tell us about your business, goals, or features you need..."
+                  required
+                ></textarea
+                ><span class="er" id="em"></span
+              ></label>
+              <button
+                class="btn mag"
+                id="subBtn"
+                type="submit"
+                style="justify-self: start"
+              >
+                Send inquiry
+              </button>
+              <p class="fine" style="margin: 0">
+                By sending, you agree that we use these details only to reply to
+                your inquiry. We never sell them. See our
+                <a href="privacy.html" style="text-decoration: underline"
+                  >Privacy Policy</a
+                >
+                and
+                <a href="terms.html" style="text-decoration: underline">Terms</a
+                >.
+              </p>
+            </form>
+            <div class="ok" id="ok" role="status">
+              <h3 style="font-size: 1.45rem; margin-bottom: 6px">
+                Inquiry received!
+              </h3>
+              <p style="margin: 0; color: var(--mut)">
+                We’ve saved your details to our database and will reply within
+                one working day. Our assistant is opening with your summary.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="w ft">
+        <div class="ft-brand">
+          <a class="logo" href="#top" style="margin-right: 0"
+            >Duo<b>Domain</b></a
+          >
+          <p>
+            An engineer and a designer building fast websites, WhatsApp
+            automation and payment flows for Indian businesses.
+          </p>
+          <address>
+            <a href="mailto:duodomainweb@gmail.com">duodomainweb@gmail.com</a>
+            <a href="https://wa.me/918369395590" target="_blank" rel="noopener"
+              >+91 83693 95590 (WhatsApp)</a
+            >
+            <a href="tel:+919167731663">+91 91677 31663 (Call)</a>
+            <span>Mumbai, India</span>
+          </address>
+        </div>
+        <nav aria-label="Explore">
+          <h4>Explore</h4>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h4>Talk to us</h4>
+          <a href="#contact">Free consultation</a>
+          <a href="https://wa.me/918369395590" target="_blank" rel="noopener"
+            >WhatsApp</a
+          >
+          <a href="tel:+919167731663">Call</a>
+          <a href="mailto:duodomainweb@gmail.com">Email</a>
+        </nav>
       </div>
+      <div class="w ft-bottom">
+        <span>© <span id="yr"></span> DuoDomain. All rights reserved.</span>
+        <span
+          ><a href="privacy.html">Privacy Policy</a> ·
+          <a href="terms.html">Terms</a> · Mumbai, India · Serving
+          Pan-India</span
+        >
+      </div>
+    </footer>
+
+    <!-- Sticky mobile CTA bar -->
+    <div class="mbar">
+      <a
+        class="btn"
+        href="https://wa.me/918369395590?text=Hi%20DuoDomain%2C%20I%27d%20like%20a%20website%20quote"
+        target="_blank"
+        rel="noopener"
+        >WhatsApp</a
+      >
+      <a class="btn g" href="tel:+919167731663">Call</a>
     </div>
-  </section>
-</main>
 
-<!-- Footer -->
-<footer>
-  <div class="w ft">
-    <div class="ft-brand">
-      <a class="logo" href="#top" style="margin-right:0">Duo<b>Domain</b></a>
-      <p>An engineer and a designer building fast websites, WhatsApp automation and payment flows for Indian businesses.</p>
-      <address>
-        <a href="mailto:duodomainweb@gmail.com">duodomainweb@gmail.com</a>
-        <a href="https://wa.me/918369395590" target="_blank" rel="noopener">+91 83693 95590 (WhatsApp)</a>
-        <span>Mumbai, India</span>
-      </address>
+    <!-- Animated Developer Mascot Chatbot -->
+    <div class="cb-wrap">
+      <span class="cb-tip" aria-hidden="true">Ask DuoDomain</span>
+      <button
+        class="cb-btn"
+        id="chatToggle"
+        type="button"
+        aria-label="Open DuoDomain Assistant"
+        aria-expanded="false"
+        aria-controls="chatBox"
+      >
+        <span class="cb-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M18 54c0-9 5.5-14 14-14s14 5 14 14H18z" fill="var(--ink)" />
+          <path d="M27 40h10l-2 14h-6l-2-14z" fill="var(--bg)" opacity=".92" />
+          <rect
+            x="30.5"
+            y="43"
+            width="3"
+            height="6"
+            rx="1.2"
+            fill="var(--accent-1)"
+          />
+          <path
+            d="M19 25c-2 3-2 8 1 11h24c3-3 3-8 1-11H19z"
+            fill="var(--accent-1)"
+            opacity=".88"
+          />
+          <circle
+            cx="32"
+            cy="28"
+            r="10.5"
+            fill="var(--bg)"
+            stroke="var(--ink)"
+            stroke-width="1.6"
+          />
+          <path
+            d="M21 22c0-6.5 5-11 11-11s11 4.5 11 11H21z"
+            fill="var(--ink)"
+          />
+          <path
+            d="M19 22h27a2 2 0 0 1 0 3.2H19a1.6 1.6 0 0 1 0-3.2z"
+            fill="var(--ink)"
+          />
+          <path
+            d="M32 13.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z"
+            fill="var(--accent-2)"
+          />
+          <circle
+            cx="27.5"
+            cy="28.5"
+            r="3.6"
+            fill="var(--bg)"
+            stroke="var(--ink)"
+            stroke-width="1.6"
+          />
+          <circle
+            cx="36.5"
+            cy="28.5"
+            r="3.6"
+            fill="var(--bg)"
+            stroke="var(--ink)"
+            stroke-width="1.6"
+          />
+          <path d="M31.1 28.5h1.8" stroke="var(--ink)" stroke-width="1.6" />
+          <circle cx="27.8" cy="28.5" r="1.2" fill="var(--ink)" />
+          <circle cx="36.8" cy="28.5" r="1.2" fill="var(--ink)" />
+          <path
+            d="M29.8 34c1.2 1.2 3.2 1.2 4.4 0"
+            stroke="var(--ink)"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M9 36l13 1.5-1.5 9.5-13-1.5z"
+            fill="var(--mut)"
+            stroke="var(--ink)"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+          <circle cx="15.2" cy="41.2" r="1.4" fill="var(--accent-2)" />
+          <g class="cb-wave">
+            <path
+              d="M44 43c3-2 6-6 7.5-10"
+              stroke="var(--ink)"
+              stroke-width="4.2"
+              stroke-linecap="round"
+            />
+            <circle
+              cx="52"
+              cy="31"
+              r="3.4"
+              fill="var(--bg)"
+              stroke="var(--ink)"
+              stroke-width="1.6"
+            />
+          </g>
+        </svg>
+      </button>
     </div>
-    <nav aria-label="Explore">
-      <h4>Explore</h4>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <nav aria-label="Get in touch">
-      <h4>Talk to us</h4>
-      <a href="#contact">Free 15-min consultation</a>
-      <a href="https://wa.me/918369395590" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="tel:+919167731663">Call</a>
-      <a href="mailto:duodomainweb@gmail.com">Email</a>
-    </nav>
-  </div>
-  <div class="w ft-bottom">
-    <span>© <span id="yr"></span> DuoDomain. All rights reserved.</span>
-    <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · Mumbai, India · Serving Pan-India</span>
-  </div>
-</footer>
 
-<!-- Sticky mobile CTA bar -->
-<div class="mbar">
-  <a class="btn" href="https://wa.me/918369395590?text=Hi%20DuoDomain%2C%20I%27d%20like%20a%20website%20quote" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="btn g" href="tel:+919167731663">Call</a>
-</div>
+    <aside
+      id="chatBox"
+      role="dialog"
+      aria-label="DuoDomain Assistant"
+      aria-hidden="true"
+    >
+      <div class="cb-hd">
+        <div>
+          <b>DuoDomain Assistant</b><small>Instant answers · Mumbai</small>
+        </div>
+        <button
+          class="cb-x"
+          id="chatClose"
+          type="button"
+          aria-label="Close chat"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="cb-chips-bar" id="chatChips"></div>
+      <div id="chatMsgs" aria-live="polite"></div>
+      <form id="chatForm" autocomplete="off">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Ask about timeline, UPI, demos..."
+          aria-label="Type your message"
+        />
+        <button class="cb-send" type="submit" aria-label="Send message">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+          </svg>
+        </button>
+      </form>
+    </aside>
 
-<!-- Animated Developer Mascot Chatbot -->
-<div class="cb-wrap">
-  <span class="cb-tip" aria-hidden="true">Ask DuoDomain</span>
-  <button class="cb-btn" id="chatToggle" type="button" aria-label="Open DuoDomain Assistant" aria-expanded="false" aria-controls="chatBox">
-    <span class="cb-dot" aria-hidden="true"></span>
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path d="M18 54c0-9 5.5-14 14-14s14 5 14 14H18z" fill="var(--ink)"/>
-      <path d="M27 40h10l-2 14h-6l-2-14z" fill="var(--bg)" opacity=".92"/>
-      <rect x="30.5" y="43" width="3" height="6" rx="1.2" fill="var(--accent-1)"/>
-      <path d="M19 25c-2 3-2 8 1 11h24c3-3 3-8 1-11H19z" fill="var(--accent-1)" opacity=".88"/>
-      <circle cx="32" cy="28" r="10.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
-      <path d="M21 22c0-6.5 5-11 11-11s11 4.5 11 11H21z" fill="var(--ink)"/>
-      <path d="M19 22h27a2 2 0 0 1 0 3.2H19a1.6 1.6 0 0 1 0-3.2z" fill="var(--ink)"/>
-      <path d="M32 13.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z" fill="var(--accent-2)"/>
-      <circle cx="27.5" cy="28.5" r="3.6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
-      <circle cx="36.5" cy="28.5" r="3.6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
-      <path d="M31.1 28.5h1.8" stroke="var(--ink)" stroke-width="1.6"/>
-      <circle cx="27.8" cy="28.5" r="1.2" fill="var(--ink)"/>
-      <circle cx="36.8" cy="28.5" r="1.2" fill="var(--ink)"/>
-      <path d="M29.8 34c1.2 1.2 3.2 1.2 4.4 0" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M9 36l13 1.5-1.5 9.5-13-1.5z" fill="var(--mut)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
-      <circle cx="15.2" cy="41.2" r="1.4" fill="var(--accent-2)"/>
-      <g class="cb-wave">
-        <path d="M44 43c3-2 6-6 7.5-10" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-        <circle cx="52" cy="31" r="3.4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
-      </g>
-    </svg>
-  </button>
-</div>
-
-<aside id="chatBox" role="dialog" aria-label="DuoDomain Assistant" aria-hidden="true">
-  <div class="cb-hd">
-    <div><b>DuoDomain Assistant</b><small>Instant answers · Mumbai</small></div>
-    <button class="cb-x" id="chatClose" type="button" aria-label="Close chat">&times;</button>
-  </div>
-  <div class="cb-chips-bar" id="chatChips"></div>
-  <div id="chatMsgs" aria-live="polite"></div>
-  <form id="chatForm" autocomplete="off">
-    <input id="chatInput" type="text" placeholder="Ask about timeline, UPI, demos..." aria-label="Type your message">
-    <button class="cb-send" type="submit" aria-label="Send message">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
-    </button>
-  </form>
-</aside>
-
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
